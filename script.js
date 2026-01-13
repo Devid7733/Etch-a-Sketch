@@ -1,33 +1,39 @@
 const container = document.querySelector(".container");
-container.style.display = "flex";
-container.style.flexWrap = "wrap";
+const resetButton = document.querySelector("#reset");
+
+const CONTAINER_SIZE = 960;
+const DEFAULT_SIZE = 16;
 
 
-for (let i = 1; i <= 308; i++) {
-  const content = document.createElement("div");
-  content.style.width = "50px";
-  content.style.height = "50px";
-  content.style.backgroundColor = "pink";
-  container.appendChild(content);
-  content.addEventListener("mouseenter", () => {
-    content.style.backgroundColor = "black";
-  });
+function createGrid(size) {
+  container.innerHTML = "";
+
+  const squareSize = CONTAINER_SIZE / size;
+
+  for (let i = 0; i < size * size; i++) {
+    const square = document.createElement("div");
+    square.style.width = squareSize + "px";
+    square.style.height = squareSize + "px";
+    square.style.backgroundColor = "pink";
+
+    square.addEventListener("mouseenter", () => {
+      square.style.backgroundColor = "black";
+    });
+
+    container.appendChild(square);
+  }
 }
 
-const resetButton = document.querySelector("#reset");
-resetButton.addEventListener("click", () => {
-  container.innerHTML = "";
-  const gridResult = Number(prompt("Enter any number: "));
-  for (let i = 1; i <= gridResult * gridResult; i++) {
-    const content = document.createElement("div");
-    content.style.width = "50px";
-    content.style.height = "50px";
-    content.style.backgroundColor = "pink";
-    container.appendChild(content);
-    content.addEventListener("mouseenter", () => {
-      content.style.backgroundColor = "black";
-    });
-  }
-});
+createGrid(DEFAULT_SIZE);
 
-console.log(container);
+
+resetButton.addEventListener("click", () => {
+  const gridResult = Number(prompt("Enter a number between 1 and 100"));
+
+  if (gridResult < 1 || gridResult > 100 || isNaN(gridResult)) {
+    alert("Please enter a number between 1 and 100");
+    return;
+  }
+
+  createGrid(gridResult);
+});
